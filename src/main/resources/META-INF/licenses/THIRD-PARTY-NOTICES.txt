@@ -1,15 +1,18 @@
-J's Utilities third-party archive components
+J's Utilities third-party components
 
-Zip4j 2.12.0
-- License: Apache License 2.0
-- License text: ZIP4J-APACHE-2.0.txt
-- Notice: ZIP4J-NOTICE.txt
-- Upstream: https://github.com/srikanth-lingala/zip4j
+Lua runtime adapted from J's Computers
+- Copyright (C) 2026 jvpts11.
+- Adapted for J's Utilities from the LuaLanguage and LuaProcess implementation in J's Tech Series.
+- License: GNU Lesser General Public License v3.0 only (LGPL-3.0-only).
+- License texts: LGPL-3.0.txt and GPL-3.0.txt.
+- Upstream: https://github.com/jvpts11/js-tech-series
 
-7-Zip-JBinding 26.06-2.4 and bundled 7-Zip engine
-- License: GNU LGPL 2.1, with the Java linking exception for the Java binding.
-- License texts: SEVENZIP-LGPL-2.1.txt, SEVENZIP-LGPL-JAVA-EXCEPTION.txt, and SEVENZIP-ENGINE-LICENSE.txt
-- The RAR decoder is subject to the UnRAR restriction. It may be used to handle/extract RAR archives but must not be used to implement a RAR-compatible compressor. J's Utilities uses it for extraction, listing, and testing only.
-- Upstream: https://github.com/borisbrodski/sevenzipjbinding
+Cobalt 0.9.9
+- License: MIT.
+- License text: COBALT-MIT.txt.
+- Upstream: https://github.com/cc-tweaked/Cobalt
+- Cobalt is included in the mod jar through NeoForge Jar-in-Jar.
 
-The J's Utilities code remains All Rights Reserved. These notices apply to the named bundled components only.
+J's Computers and J's Core are required runtime mods and are not bundled into J's Utilities. Their respective licenses and sources remain with their own distributions.
+
+J's Utilities' original code remains All Rights Reserved; these notices apply to the components named above.

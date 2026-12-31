@@ -46,9 +46,9 @@ authors="xuecocrkn-tech"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-J's Utilities adds safe ZIP archive packing and ZIP/RAR extraction, listing, and integrity checks.
-Archive operations are permission-gated, asynchronous, and constrained to the active world's
-dedicated data/jsutilities/archives directory.
+J's Utilities adds Lua as a programming language for virtual PCs in J's Computers.
+Lua scripts run inside the machine's instruction budget with a restricted host API.
+Requires J's Computers and J's Core.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -86,6 +86,20 @@ dedicated data/jsutilities/archives directory.
     # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="${minecraft_version_range}"
     ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jsc"
+    type="required"
+    versionRange="[0.6.9a,0.7.0a)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jscore"
+    type="required"
+    versionRange="[0.6.9a,0.7.0a)"
+    ordering="AFTER"
     side="BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares

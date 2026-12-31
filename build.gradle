@@ -28,6 +28,24 @@ sourceSets.main.resources {
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'SquidDev'
+        url = 'https://maven.squiddev.cc'
+        content {
+            includeGroup 'cc.tweaked'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CurseMaven'
+                url = 'https://www.cursemaven.com'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
+        }
+    }
 }
 
 base {
@@ -113,25 +131,26 @@ neoForge {
 // "optional", meaning it will not be pulled by dependents of this mod.
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    testRuntimeClasspath.extendsFrom runtimeClasspath
 }
 
 dependencies {
-    jarJar(implementation("net.lingala.zip4j:zip4j:2.12.0")) {
+    // Compile against the public API jars, but do not bundle J's mods: they remain required separate mods.
+    compileOnly("curse.maven:js-computers-1753054:10546935") { transitive = false }
+    compileOnly("curse.maven:js-core-1752962:10546985") { transitive = false }
+    // Make the required mods available in local NeoForge runs without publishing them as dependencies of this jar.
+    localRuntime("curse.maven:js-computers-1753054:10546935") { transitive = false }
+    localRuntime("curse.maven:js-core-1752962:10546985") { transitive = false }
+    // Gradle's test source set does not inherit compileOnly/localRuntime from the main source set.
+    testCompileOnly("curse.maven:js-computers-1753054:10546935") { transitive = false }
+    testCompileOnly("curse.maven:js-core-1752962:10546985") { transitive = false }
+    testRuntimeOnly("curse.maven:js-computers-1753054:10546935") { transitive = false }
+    testRuntimeOnly("curse.maven:js-core-1752962:10546985") { transitive = false }
+
+    jarJar(implementation("cc.tweaked:cobalt:0.9.9")) {
         version {
-            strictly "2.12.0"
-            prefer "2.12.0"
-        }
-    }
-    jarJar(implementation("net.sf.sevenzipjbinding:sevenzipjbinding:26.06-2.4")) {
-        version {
-            strictly "26.06-2.4"
-            prefer "26.06-2.4"
-        }
-    }
-    jarJar(implementation("net.sf.sevenzipjbinding:sevenzipjbinding-all-platforms:26.06-2.4")) {
-        version {
-            strictly "26.06-2.4"
-            prefer "26.06-2.4"
+            strictly '[0.9.9,0.10.0)'
+            prefer '0.9.9'
         }
     }
 

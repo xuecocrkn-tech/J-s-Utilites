@@ -1,14 +1,16 @@
 package com.xuecocrkn.jsutilities;
 
-import net.neoforged.fml.ModContainer;
+import com.xuecocrkn.jsutilities.lua.LuaLanguage;
+import dev.jstech.computers.api.ComputersRegisterEvent;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 
 @Mod(JsUtilities.MOD_ID)
 public final class JsUtilities {
     public static final String MOD_ID = "jsutilities";
 
-    public JsUtilities(ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, ArchiveConfig.SPEC);
+    public JsUtilities(IEventBus modEventBus) {
+        modEventBus.addListener(ComputersRegisterEvent.class,
+                event -> event.languages().register(LuaLanguage.LUA));
     }
 }
