@@ -1,0 +1,15 @@
+J's Utilities third-party archive components
+
+Zip4j 2.12.0
+- License: Apache License 2.0
+- License text: ZIP4J-APACHE-2.0.txt
+- Notice: ZIP4J-NOTICE.txt
+- Upstream: https://github.com/srikanth-lingala/zip4j
+
+7-Zip-JBinding 26.06-2.4 and bundled 7-Zip engine
+- License: GNU LGPL 2.1, with the Java linking exception for the Java binding.
+- License texts: SEVENZIP-LGPL-2.1.txt, SEVENZIP-LGPL-JAVA-EXCEPTION.txt, and SEVENZIP-ENGINE-LICENSE.txt
+- The RAR decoder is subject to the UnRAR restriction. It may be used to handle/extract RAR archives but must not be used to implement a RAR-compatible compressor. J's Utilities uses it for extraction, listing, and testing only.
+- Upstream: https://github.com/borisbrodski/sevenzipjbinding
+
+The J's Utilities code remains All Rights Reserved. These notices apply to the named bundled components only.
